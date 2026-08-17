@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulir Pendaftaran — SPMB SMK ALIZA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand">
+      <div class="brand-mark">A</div>
+      <div class="brand-text">
+        <span class="brand-title">SMK ALIZA</span>
+        <span class="brand-sub">SPMB 2026/2027</span>
+      </div>
+    </a>
+    <nav class="nav-links"></nav>
+    <div class="nav-cta">
+      <a href="index.html" class="btn btn-outline btn-sm">Kembali ke Beranda</a>
+    </div>
+  </div>
+</header>
+
+<div class="form-page">
+  <div class="container">
+
+    <!-- ============ FORM PENDAFTARAN ============ -->
+    <div id="form-view">
+      <div class="form-header">
+        <span class="eyebrow" style="color:var(--blue); background:rgba(30,86,160,.08); border-color:rgba(30,86,160,.2);">Formulir Resmi</span>
+        <h1 style="font-size:1.8rem; margin-top:10px;">Formulir Pendaftaran Calon Siswa Baru</h1>
+        <p style="max-width:520px; margin:10px auto 0;">Isi data berikut dengan benar. Nomor pendaftaran akan diterbitkan otomatis setelah formulir dikirim.</p>
+      </div>
+
+      <div class="progress-tabs">
+        <div class="ptab active">1. Data Siswa</div>
+        <div class="ptab active">2. Data Orang Tua</div>
+        <div class="ptab active">3. Pilihan &amp; Biaya</div>
+      </div>
+
+      <form id="pendaftaran-form" class="form-shell" novalidate>
+
+        <div id="form-alert" class="alert alert-error"></div>
+
+        <div class="form-section-title">Data Diri Siswa</div>
+        <div class="field-row">
+          <div class="field">
+            <label for="nisn">NISN</label>
+            <input type="text" id="nisn" placeholder="10 digit NISN" maxlength="10" required>
+          </div>
+          <div class="field">
+            <label for="namaSiswa">Nama Lengkap Siswa</label>
+            <input type="text" id="namaSiswa" placeholder="Nama sesuai akta/ijazah" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="tempatLahir">Tempat Lahir</label>
+            <input type="text" id="tempatLahir" placeholder="mis. Pemalang" required>
+          </div>
+          <div class="field">
+            <label for="tanggalLahir">Tanggal Lahir</label>
+            <input type="date" id="tanggalLahir" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="jenisKelamin">Jenis Kelamin</label>
+            <select id="jenisKelamin" required>
+              <option value="">Pilih salah satu</option>
+              <option value="Laki-laki">Laki-laki</option>
+              <option value="Perempuan">Perempuan</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="agama">Agama</label>
+            <select id="agama" required>
+              <option value="">Pilih salah satu</option>
+              <option>Islam</option>
+              <option>Kristen</option>
+              <option>Katolik</option>
+              <option>Hindu</option>
+              <option>Budha</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="alamat">Alamat Lengkap</label>
+          <textarea id="alamat" placeholder="Nama jalan, RT/RW, desa/kelurahan, kecamatan" required></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="asalSekolah">Asal Sekolah</label>
+            <input type="text" id="asalSekolah" placeholder="mis. SMP Negeri 1 Pemalang" required>
+          </div>
+          <div class="field">
+            <label for="noTelp">No. Telepon Siswa</label>
+            <input type="tel" id="noTelp" placeholder="08xxxxxxxxxx" required>
+          </div>
+        </div>
+
+        <div class="form-section-title">Data Orang Tua / Wali</div>
+        <div class="field-row">
+          <div class="field">
+            <label for="namaAyah">Nama Ayah</label>
+            <input type="text" id="namaAyah" required>
+          </div>
+          <div class="field">
+            <label for="pekerjaanAyah">Pekerjaan Ayah</label>
+            <input type="text" id="pekerjaanAyah" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="namaIbu">Nama Ibu</label>
+            <input type="text" id="namaIbu" required>
+          </div>
+          <div class="field">
+            <label for="pekerjaanIbu">Pekerjaan Ibu</label>
+            <input type="text" id="pekerjaanIbu" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="noTelpOrtu">No. Telepon Orang Tua</label>
+          <input type="tel" id="noTelpOrtu" placeholder="08xxxxxxxxxx" required>
+        </div>
+
+        <div class="form-section-title">Pilihan Jurusan &amp; Biaya Pendaftaran</div>
+        <div class="field-row">
+          <div class="field">
+            <label for="jurusan">Jurusan Pilihan</label>
+            <select id="jurusan" required></select>
+          </div>
+          <div class="field">
+            <label for="kodeBiaya">Jenis Pembayaran Awal</label>
+            <select id="kodeBiaya" required></select>
+            <div class="hint">Sesuai komponen biaya yang berlaku pada halaman beranda.</div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a href="index.html" class="btn btn-ghost">Batal</a>
+          <button type="submit" class="btn btn-primary">Kirim Pendaftaran</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ============ TAMPILAN SUKSES ============ -->
+    <div id="success-view" class="success-card" style="display:none;">
+      <div class="success-check">&#10003;</div>
+      <h2 style="font-size:1.3rem;">Pendaftaran Berhasil Dikirim</h2>
+      <p>Simpan nomor pendaftaran berikut untuk memantau status kelulusan Anda.</p>
+      <div class="no-pendaftaran" id="out-no-pendaftaran">PSB-2026-0001</div>
+      <div class="detail-grid" style="text-align:left; margin-bottom:24px;">
+        <div class="detail-item"><div class="k">Nama Siswa</div><div class="v" id="out-nama">-</div></div>
+        <div class="detail-item"><div class="k">Jurusan</div><div class="v" id="out-jurusan">-</div></div>
+        <div class="detail-item"><div class="k">No. Transaksi</div><div class="v" id="out-transaksi">-</div></div>
+        <div class="detail-item"><div class="k">Tanggal Daftar</div><div class="v" id="out-tanggal">-</div></div>
+      </div>
+      <a href="index.html" class="btn btn-primary btn-block">Kembali ke Beranda</a>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script src="js/database.js"></script>
+<script src="js/pendaftaran.js"></script>
+</body>
+</html>

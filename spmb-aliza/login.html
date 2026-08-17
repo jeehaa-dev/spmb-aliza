@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Petugas — SPMB SMK ALIZA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth-shell">
+  <div class="auth-visual">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div class="brand-text">
+        <span class="brand-title">SMK ALIZA</span>
+        <span class="brand-sub" style="color:rgba(255,255,255,.55)">SPMB 2026/2027</span>
+      </div>
+    </div>
+    <p class="quote">"Setiap pendaftar yang masuk lewat sistem ini akan menjadi <span>bagian dari perjalanan</span> SMK ALIZA berikutnya."</p>
+    <div style="font-size:.8rem; color:rgba(255,255,255,.5);">Login khusus untuk petugas / admin SPMB.<br>Bukan calon siswa? <a href="pendaftaran.html" style="color:var(--gold); font-weight:600;">Isi formulir pendaftaran &rarr;</a></div>
+  </div>
+
+  <div class="auth-form-wrap">
+    <div class="auth-card">
+      <a href="index.html" class="back-link">&larr; Kembali ke beranda</a>
+      <h1>LOGIN PENGGUNA</h1>
+      <p class="sub">Masuk menggunakan akun petugas untuk mengelola data pendaftaran.</p>
+
+      <div id="alert-box" class="alert alert-error"></div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="txtUser">Username</label>
+          <input type="text" id="txtUser" name="txtUser" placeholder="mis. admin" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="txtSandi">Sandi</label>
+          <div class="pass-wrap">
+            <input type="password" id="txtSandi" name="txtSandi" placeholder="Masukkan sandi" autocomplete="current-password" required>
+            <button type="button" id="toggle-pass">Lihat</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+      </form>
+
+      <div class="demo-hint">
+        Akun demo &mdash; Username: <b>admin</b> &nbsp;|&nbsp; Sandi: <b>admin123</b>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/database.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  AUTH.redirectIfLoggedIn();
+
+  const form = document.getElementById("login-form");
+  const alertBox = document.getElementById("alert-box");
+  const toggleBtn = document.getElementById("toggle-pass");
+  const passInput = document.getElementById("txtSandi");
+
+  toggleBtn.addEventListener("click", () => {
+    const isPass = passInput.type === "password";
+    passInput.type = isPass ? "text" : "password";
+    toggleBtn.textContent = isPass ? "Sembunyikan" : "Lihat";
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    alertBox.classList.remove("show");
+
+    const username = document.getElementById("txtUser").value.trim();
+    const password = passInput.value;
+
+    if (!username || !password) {
+      alertBox.textContent = "Username dan sandi wajib diisi.";
+      alertBox.classList.add("show");
+      return;
+    }
+
+    const result = AUTH.login(username, password);
+    if (!result.ok) {
+      alertBox.textContent = result.message;
+      alertBox.classList.add("show");
+      return;
+    }
+
+    window.location.href = "dashboard.html";
+  });
+</script>
+</body>
+</html>

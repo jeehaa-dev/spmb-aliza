@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPMB SMK ALIZA — Penerimaan Murid Baru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div class="brand-text">
+        <span class="brand-title">SMK ALIZA</span>
+        <span class="brand-sub">SPMB 2026/2027</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#jurusan">Jurusan</a>
+      <a href="#alur">Alur Pendaftaran</a>
+      <a href="#biaya">Biaya</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-outline btn-sm">Login Petugas</a>
+      <a href="pendaftaran.html" class="btn btn-primary btn-sm">Daftar Sekarang</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Penerimaan Murid Baru Dibuka</span>
+      <h1>Langkah pertama menuju <em>masa depan</em> yang kamu rancang sendiri.</h1>
+      <p class="lead">SPMB SMK ALIZA adalah gerbang pendaftaran online untuk calon siswa baru — cepat, transparan, dan bisa dipantau statusnya kapan saja.</p>
+      <div class="hero-actions">
+        <a href="pendaftaran.html" class="btn btn-primary">Isi Formulir Pendaftaran</a>
+        <a href="#alur" class="btn btn-outline">Lihat Alur Pendaftaran</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>5</b><span>Program Keahlian</span></div>
+        <div class="stat"><b>100%</b><span>Pendaftaran Online</span></div>
+        <div class="stat"><b>24/7</b><span>Bisa Diakses Kapan Saja</span></div>
+      </div>
+    </div>
+
+    
+  </div>
+</section>
+
+<section class="section section-alt" id="jurusan">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Program Keahlian</span>
+      <h2>Pilih jurusan yang paling dekat dengan cita-citamu</h2>
+      <p>Setiap jurusan dibekali praktik langsung agar lulusan siap kerja, wirausaha, maupun melanjutkan pendidikan.</p>
+    </div>
+    <div class="grid-3" id="jurusan-list">
+      <!-- diisi otomatis oleh main.js dari data jurusan -->
+    </div>
+  </div>
+</section>
+
+<section class="section" id="alur">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Alur Pendaftaran</span>
+      <h2>Empat langkah menuju SMK ALIZA</h2>
+      <p>Prosesnya berurutan — ikuti tahapannya agar pendaftaranmu diproses tanpa hambatan.</p>
+    </div>
+    <div class="step-row">
+      <div class="step">
+        <div class="step-no">01</div>
+        <h4>Isi Formulir</h4>
+        <p>Lengkapi data diri, data orang tua, dan pilih jurusan pada formulir pendaftaran online.</p>
+      </div>
+      <div class="step">
+        <div class="step-no">02</div>
+        <h4>Dapatkan No. Pendaftaran</h4>
+        <p>Setelah formulir dikirim, sistem menerbitkan nomor pendaftaran sebagai bukti resmi.</p>
+      </div>
+      <div class="step">
+        <div class="step-no">03</div>
+        <h4>Verifikasi Petugas</h4>
+        <p>Petugas SPMB memeriksa dan memverifikasi data melalui dashboard internal sekolah.</p>
+      </div>
+      <div class="step">
+        <div class="step-no">04</div>
+        <h4>Pengumuman</h4>
+        <p>Status pendaftaran (diterima/menunggu) dapat dipantau menggunakan nomor pendaftaran.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="biaya">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Rincian Biaya</span>
+      <h2>Transparan sejak awal, tanpa biaya tersembunyi</h2>
+      <p>Berikut komponen biaya pendaftaran yang berlaku untuk tahun ajaran 2026/2027.</p>
+    </div>
+    <table class="biaya-table">
+      <thead>
+        <tr><th>Kode</th><th>Komponen Biaya</th><th>Nominal</th></tr>
+      </thead>
+      <tbody id="biaya-list">
+        <!-- diisi otomatis oleh main.js dari DB.getBiaya() -->
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="kontak">
+  <div class="container">
+    <div class="cta-banner">
+      <div>
+        <h3>Siap menjadi bagian dari SMK ALIZA?</h3>
+        <p>Formulir pendaftaran hanya butuh waktu sekitar 10 menit untuk diselesaikan.</p>
+      </div>
+      <a href="pendaftaran.html" class="btn btn-primary">Mulai Pendaftaran</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h5>SMK ALIZA</h5>
+        <p style="color:rgba(255,255,255,.6); max-width:320px;">Sistem Penerimaan Murid Baru (SPMB) — memudahkan calon siswa mendaftar secara online dan memudahkan petugas mengelola data pendaftaran.</p>
+      </div>
+      <div>
+        <h5>Navigasi</h5>
+        <a href="#jurusan">Jurusan</a>
+        <a href="#alur">Alur Pendaftaran</a>
+        <a href="#biaya">Biaya</a>
+      </div>
+      <div>
+        <h5>Akses</h5>
+        <a href="pendaftaran.html">Formulir Pendaftaran</a>
+        <a href="login.html">Login Petugas</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 SMK ALIZA. Seluruh hak cipta dilindungi.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/database.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

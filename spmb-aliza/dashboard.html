@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Petugas — SPMB SMK ALIZA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dash-shell">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="dash-sidebar">
+    <div class="dash-brand">
+      <div class="brand-mark">A</div>
+      <span>SPMB ALIZA</span>
+    </div>
+
+    <nav class="dash-nav">
+      <button class="nav-btn active" data-target="panel-ringkasan"><span class="ic">&#9673;</span> Ringkasan</button>
+      <button class="nav-btn" data-target="panel-pendaftaran"><span class="ic">&#128196;</span> Pendaftaran</button>
+      <button class="nav-btn" data-target="panel-biaya"><span class="ic">&#128176;</span> Biaya</button>
+      <button class="nav-btn" data-target="panel-petugas"><span class="ic">&#128100;</span> Petugas</button>
+    </nav>
+
+    <div class="dash-user">
+      <div class="who">
+        <b id="who-name">-</b>
+        <span id="who-role">-</span>
+      </div>
+      <button class="btn btn-outline btn-block btn-sm" id="btn-logout">Keluar</button>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="dash-main">
+
+    <!-- ---------- Ringkasan ---------- -->
+    <section class="dash-panel" id="panel-ringkasan">
+      <div class="dash-topbar">
+        <div>
+          <h2>Ringkasan SPMB</h2>
+          <p>Pantauan cepat data pendaftaran calon siswa baru.</p>
+        </div>
+      </div>
+
+      <div class="stat-cards">
+        <div class="stat-card navy">
+          <div class="label">Total Pendaftar</div>
+          <div class="value" id="stat-total">0</div>
+        </div>
+        <div class="stat-card gold">
+          <div class="label">Menunggu Verifikasi</div>
+          <div class="value" id="stat-pending">0</div>
+        </div>
+        <div class="stat-card green">
+          <div class="label">Terverifikasi</div>
+          <div class="value" id="stat-verified">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Estimasi Pemasukan</div>
+          <div class="value" id="stat-income">Rp 0</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Pendaftar Terbaru</h3>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr><th>No. Pendaftaran</th><th>Nama Siswa</th><th>Jurusan</th><th>Tanggal Daftar</th><th>Status</th></tr>
+          </thead>
+          <tbody id="recent-list"></tbody>
+        </table>
+        <div id="recent-empty" class="empty-state" style="display:none;">
+          <div class="ic">&#128196;</div>
+          Belum ada calon siswa yang mendaftar.
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Pendaftaran ---------- -->
+    <section class="dash-panel" id="panel-pendaftaran" style="display:none;">
+      <div class="dash-topbar">
+        <div>
+          <h2>Data Pendaftaran</h2>
+          <p>Kelola dan verifikasi data calon siswa yang masuk lewat formulir online.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Daftar Calon Siswa</h3>
+          <div class="panel-toolbar">
+            <div class="search-box">
+              <span class="ic">&#128269;</span>
+              <input type="text" id="search-pendaftaran" placeholder="Cari nama / no. pendaftaran">
+            </div>
+          </div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr><th>No. Pendaftaran</th><th>Nama Siswa</th><th>Jurusan</th><th>No. Telp</th><th>Status</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="pendaftaran-list"></tbody>
+        </table>
+        <div id="pendaftaran-empty" class="empty-state" style="display:none;">
+          <div class="ic">&#128196;</div>
+          Belum ada data pendaftaran.
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- Biaya ---------- -->
+    <section class="dash-panel" id="panel-biaya" style="display:none;">
+      <div class="dash-topbar">
+        <div>
+          <h2>Data Biaya</h2>
+          <p>Kelola komponen biaya pendaftaran (Tabel_Biaya).</p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="btn-add-biaya">+ Tambah Biaya</button>
+      </div>
+
+      <div class="panel">
+        <table class="data-table">
+          <thead>
+            <tr><th>Kode Biaya</th><th>Nama Biaya</th><th>Nominal</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="biaya-list"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ---------- Petugas ---------- -->
+    <section class="dash-panel" id="panel-petugas" style="display:none;">
+      <div class="dash-topbar">
+        <div>
+          <h2>Data Petugas</h2>
+          <p>Kelola akun petugas yang bertugas memverifikasi pendaftaran (Tabel_Petugas).</p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="btn-add-petugas">+ Tambah Petugas</button>
+      </div>
+
+      <div class="panel">
+        <table class="data-table">
+          <thead>
+            <tr><th>ID Petugas</th><th>Kode Petugas</th><th>Nama Petugas</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="petugas-list"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============ MODAL: Detail Pendaftaran ============ -->
+<div class="modal-overlay" id="modal-detail">
+  <div class="modal">
+    <button class="modal-close" data-close="modal-detail">&times;</button>
+    <h3>Detail Calon Siswa</h3>
+    <p class="sub" id="detail-no-pendaftaran">-</p>
+    <div class="detail-grid" id="detail-content"></div>
+    <div class="form-actions">
+      <button class="btn btn-danger" id="btn-verify-reject">Tandai Menunggu</button>
+      <button class="btn btn-primary" id="btn-verify-accept">Verifikasi</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: Form Biaya ============ -->
+<div class="modal-overlay" id="modal-biaya">
+  <div class="modal">
+    <button class="modal-close" data-close="modal-biaya">&times;</button>
+    <h3 id="biaya-modal-title">Tambah Biaya</h3>
+    <p class="sub">Isi nama komponen biaya dan nominalnya.</p>
+    <form id="form-biaya">
+      <input type="hidden" id="biaya-kode-edit">
+      <div class="field">
+        <label for="biaya-nama">Nama Biaya</label>
+        <input type="text" id="biaya-nama" required>
+      </div>
+      <div class="field">
+        <label for="biaya-nominal">Nominal (Rp)</label>
+        <input type="number" id="biaya-nominal" min="0" step="1000" required>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" data-close="modal-biaya">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ MODAL: Form Petugas ============ -->
+<div class="modal-overlay" id="modal-petugas">
+  <div class="modal">
+    <button class="modal-close" data-close="modal-petugas">&times;</button>
+    <h3 id="petugas-modal-title">Tambah Petugas</h3>
+    <p class="sub">Isi nama petugas yang bertugas pada SPMB.</p>
+    <form id="form-petugas">
+      <input type="hidden" id="petugas-id-edit">
+      <div class="field">
+        <label for="petugas-nama">Nama Petugas</label>
+        <input type="text" id="petugas-nama" required>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" data-close="modal-petugas">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script src="js/database.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
